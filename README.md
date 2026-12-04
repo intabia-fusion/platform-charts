@@ -51,6 +51,11 @@ Charts repo: `https://intabia-fusion.github.io/platform-charts` (GitHub Pages и
 Бакет Postgres задаётся отдельно: `postgres.backup.bucket` в `platform-base` (по умолчанию
 `postgres-backups`).
 
+Бэкапы можно вынести на отдельный S3: `s3.backup.enabled: true` в `values/base-*.yaml`
+(`mode: silo` - второй silo в namespace, `external` - готовый endpoint, `existingClaim` -
+готовый PVC). Тогда datalake и chunks остаются на основном `s3`, а `postgres-backups` и
+`<stand>-backups` идут на `s3-backup`; чарт сам передаёт их в CNPG и `backupConfig`.
+
 **Bundled silo** создаёт бакеты при первой записи. Для **внешнего S3** создайте их заранее (или
 разрешите `s3:CreateBucket`), а ключам выдайте `GetObject/PutObject/DeleteObject/ListBucket` на
 все пять. `postgres-backups` нужен только если `postgres.mode=internal` с включёнными бэкапами.
@@ -149,6 +154,22 @@ ConfigMap/Secret `platform-base` с адресами, которые читае�
   `sealedSecrets.manifests` (SealedSecret, контроллер Bitnami). Формат и ограничения — в
   [deployment/kubernetes/docs/sealed-secrets.md](https://github.com/intabia-fusion/platform/blob/develop/deployment/kubernetes/docs/sealed-secrets.md)
   основного репозитория.
+
+## AI-бот
+
+`secrets.platform.llmProvider` выбирает провайдера: `gigachat`, `neuraldeep` или `openai`.
+Для `openai` задайте `openaiBaseUrl`, `openaiApiKey` и `openaiModel` (любой OpenAI-совместимый
+endpoint); `neuraldeep` оставлен для старых стендов. Модель и лимиты активного уровня
+(`middle`) задаются в `services.aibot`:
+
+```yaml
+services:
+  aibot:
+    llmModel: qwen3.6-35b-a3b
+    llmMaxContextTokens: 46000
+    llmMaxOutputTokens: 8000
+    llmMaxContentTokens: 100000
+```
 
 ## Бэкапы
 

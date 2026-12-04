@@ -10,6 +10,13 @@ global:
   defaultLanguage: en
   imageRegistry: ""
   imagePullPolicy: Always
+services:
+  aibot:
+    # LLM provider and credentials live in secrets-platform.yaml (llmProvider/openai*).
+    llmModel: qwen3.6-35b-a3b
+    llmMaxContextTokens: 46000
+    llmMaxOutputTokens: 8000
+    llmMaxContentTokens: 100000
 config:
   REGION: ""
   EXTERNAL_REGIONS: "--"
