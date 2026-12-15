@@ -3,7 +3,35 @@ entries:
   monitoring:
   - apiVersion: v2
     appVersion: 2.8.0
-    created: "2026-12-14T09:34:01.937388408Z"
+    created: "2026-12-15T07:59:05.110555258Z"
+    dependencies:
+    - condition: clickstack.enabled
+      name: clickstack
+      repository: https://hyperdxio.github.io/helm-charts
+      version: 1.1.1
+    description: 'Observability stack for the fusion platform: ClickStack (ClickHouse,
+      HyperDX, OpenTelemetry collector) plus the MongoDB that keeps HyperDX metadata.
+      Platform services send OTLP to monitoring-otel-collector; the UI is port-forwarded
+      until an Ingress is added.'
+    digest: 6980971ae71dfabce74d7b4f431e899621d3c863da766344103fa4da78f0ed9f
+    keywords:
+    - fusion
+    - monitoring
+    - observability
+    - clickhouse
+    - hyperdx
+    - opentelemetry
+    maintainers:
+    - email: haiodo@gmail.com
+      name: haiodo
+    name: monitoring
+    type: application
+    urls:
+    - https://intabia-fusion.github.io/platform-charts/monitoring-0.8.86.tgz
+    version: 0.8.86
+  - apiVersion: v2
+    appVersion: 2.8.0
+    created: "2026-12-15T07:59:05.107884813Z"
     dependencies:
     - condition: clickstack.enabled
       name: clickstack
@@ -31,7 +59,7 @@ entries:
     version: 0.8.85
   - apiVersion: v2
     appVersion: 2.8.0
-    created: "2026-12-14T09:34:01.934787528Z"
+    created: "2026-12-15T07:59:05.105989922Z"
     dependencies:
     - condition: clickstack.enabled
       name: clickstack
@@ -59,7 +87,7 @@ entries:
     version: 0.8.83
   - apiVersion: v2
     appVersion: 2.8.0
-    created: "2026-12-14T09:34:01.930651559Z"
+    created: "2026-12-15T07:59:05.104039187Z"
     dependencies:
     - condition: clickstack.enabled
       name: clickstack
@@ -87,8 +115,28 @@ entries:
     version: 0.8.82
   platform:
   - apiVersion: v2
+    appVersion: 0.8.86
+    created: "2026-12-15T07:59:05.132016259Z"
+    description: Helm chart for the fusion platform. Installs the platform services
+      from one values file. Expects postgres, Kafka, S3-compatible storage, elastic
+      and an ingress with TLS, provided either via values or by the platform-base
+      chart contract (ConfigMap/Secret platform-base).
+    digest: b8e9efd9ad6f0ccaed7d70c0c9d61fe472076bf9daa398c543693ea360325f8c
+    keywords:
+    - fusion
+    - platform
+    - helm
+    maintainers:
+    - email: haiodo@gmail.com
+      name: haiodo
+    name: platform
+    type: application
+    urls:
+    - https://intabia-fusion.github.io/platform-charts/platform-0.8.86.tgz
+    version: 0.8.86
+  - apiVersion: v2
     appVersion: 0.8.85
-    created: "2026-12-14T09:34:01.962582394Z"
+    created: "2026-12-15T07:59:05.129660506Z"
     description: Helm chart for the fusion platform. Installs the platform services
       from one values file. Expects postgres, Kafka, S3-compatible storage, elastic
       and an ingress with TLS, provided either via values or by the platform-base
@@ -108,7 +156,7 @@ entries:
     version: 0.8.85
   - apiVersion: v2
     appVersion: 0.8.83
-    created: "2026-12-14T09:34:01.959582759Z"
+    created: "2026-12-15T07:59:05.126533527Z"
     description: Helm chart for the fusion platform. Installs the platform services
       from one values file. Expects postgres, Kafka, S3-compatible storage, elastic
       and an ingress with TLS, provided either via values or by the platform-base
@@ -128,7 +176,7 @@ entries:
     version: 0.8.83
   - apiVersion: v2
     appVersion: 0.8.82
-    created: "2026-12-14T09:34:01.955444829Z"
+    created: "2026-12-15T07:59:05.124230544Z"
     description: Helm chart for the fusion platform. Installs the platform services
       from one values file. Expects postgres, Kafka, S3-compatible storage, elastic
       and an ingress with TLS, provided either via values or by the platform-base
@@ -148,7 +196,7 @@ entries:
     version: 0.8.82
   - apiVersion: v2
     appVersion: 0.8.77
-    created: "2026-12-14T09:34:01.952539059Z"
+    created: "2026-12-15T07:59:05.121575793Z"
     description: Helm chart for the fusion platform. Installs the platform services
       from one values file. Expects postgres, Kafka, S3-compatible storage, elastic
       and an ingress with TLS, provided either via values or by the platform-base
@@ -168,7 +216,7 @@ entries:
     version: 0.8.77
   - apiVersion: v2
     appVersion: 0.8.76
-    created: "2026-12-14T09:34:01.94872796Z"
+    created: "2026-12-15T07:59:05.119216325Z"
     description: Helm chart for the fusion platform. Installs the platform services
       from one values file. Expects postgres, Kafka, S3-compatible storage, elastic
       and an ingress with TLS, provided either via values or by the platform-base
@@ -188,7 +236,7 @@ entries:
     version: 0.8.76
   - apiVersion: v2
     appVersion: 0.8.74
-    created: "2026-12-14T09:34:01.94606825Z"
+    created: "2026-12-15T07:59:05.117094674Z"
     description: Helm chart for the fusion platform. Installs the platform services
       from one values file. Expects postgres, Kafka, S3-compatible storage, elastic
       and an ingress with TLS, provided either via values or by the platform-base
@@ -208,7 +256,7 @@ entries:
     version: 0.8.74
   - apiVersion: v2
     appVersion: 0.8.73
-    created: "2026-12-14T09:34:01.943559672Z"
+    created: "2026-12-15T07:59:05.114395116Z"
     description: Helm chart for the fusion platform. Installs the platform services
       from one values file. Expects postgres, Kafka, S3-compatible storage, elastic
       and an ingress with TLS, provided either via values or by the platform-base
@@ -228,7 +276,7 @@ entries:
     version: 0.8.73
   - apiVersion: v2
     appVersion: 0.8.73-rc2
-    created: "2026-12-14T09:34:01.939900071Z"
+    created: "2026-12-15T07:59:05.112494836Z"
     description: Helm chart for the fusion platform. Installs the platform services
       from one values file. Expects postgres, Kafka, S3-compatible storage, elastic
       and an ingress with TLS, provided either via values or by the platform-base
@@ -248,8 +296,28 @@ entries:
     version: 0.8.73-rc2
   platform-base:
   - apiVersion: v2
+    appVersion: 0.8.86
+    created: "2026-12-15T07:59:05.139966661Z"
+    description: 'Environment for the fusion platform: postgres, Kafka (Strimzi),
+      S3-compatible storage (silo), elastic, redis, mailpit. Publishes the platform-base
+      ConfigMap/Secret contract consumed by the platform chart.'
+    digest: 098f4fa06d51afff51c493b485c283a571431b4f82d1a09adcad223c03440c14
+    keywords:
+    - fusion
+    - platform
+    - infrastructure
+    - helm
+    maintainers:
+    - email: haiodo@gmail.com
+      name: haiodo
+    name: platform-base
+    type: application
+    urls:
+    - https://intabia-fusion.github.io/platform-charts/platform-base-0.8.86.tgz
+    version: 0.8.86
+  - apiVersion: v2
     appVersion: 0.8.85
-    created: "2026-12-14T09:34:01.97168298Z"
+    created: "2026-12-15T07:59:05.139077888Z"
     description: 'Environment for the fusion platform: postgres, Kafka (Strimzi),
       S3-compatible storage (silo), elastic, redis, mailpit. Publishes the platform-base
       ConfigMap/Secret contract consumed by the platform chart.'
@@ -269,7 +337,7 @@ entries:
     version: 0.8.85
   - apiVersion: v2
     appVersion: 0.8.83
-    created: "2026-12-14T09:34:01.970544553Z"
+    created: "2026-12-15T07:59:05.138128815Z"
     description: 'Environment for the fusion platform: postgres, Kafka (Strimzi),
       S3-compatible storage (silo), elastic, redis, mailpit. Publishes the platform-base
       ConfigMap/Secret contract consumed by the platform chart.'
@@ -289,7 +357,7 @@ entries:
     version: 0.8.83
   - apiVersion: v2
     appVersion: 0.8.82
-    created: "2026-12-14T09:34:01.969516321Z"
+    created: "2026-12-15T07:59:05.137271699Z"
     description: 'Environment for the fusion platform: postgres, Kafka (Strimzi),
       S3-compatible storage (silo), elastic, redis, mailpit. Publishes the platform-base
       ConfigMap/Secret contract consumed by the platform chart.'
@@ -309,7 +377,7 @@ entries:
     version: 0.8.82
   - apiVersion: v2
     appVersion: 0.8.77
-    created: "2026-12-14T09:34:01.96841847Z"
+    created: "2026-12-15T07:59:05.136456918Z"
     description: 'Environment for the fusion platform: postgres, Kafka (Strimzi),
       S3-compatible storage (silo), elastic, redis, mailpit. Publishes the platform-base
       ConfigMap/Secret contract consumed by the platform chart.'
@@ -329,7 +397,7 @@ entries:
     version: 0.8.77
   - apiVersion: v2
     appVersion: 0.8.76
-    created: "2026-12-14T09:34:01.967442987Z"
+    created: "2026-12-15T07:59:05.135766442Z"
     description: 'Environment for the fusion platform: postgres, Kafka (Strimzi),
       S3-compatible storage (silo), elastic, redis, mailpit. Publishes the platform-base
       ConfigMap/Secret contract consumed by the platform chart.'
@@ -349,7 +417,7 @@ entries:
     version: 0.8.76
   - apiVersion: v2
     appVersion: 0.8.74
-    created: "2026-12-14T09:34:01.965072117Z"
+    created: "2026-12-15T07:59:05.134795957Z"
     description: 'Environment for the fusion platform: postgres, Kafka (Strimzi),
       S3-compatible storage (silo), elastic, redis, mailpit. Publishes the platform-base
       ConfigMap/Secret contract consumed by the platform chart.'
@@ -369,7 +437,7 @@ entries:
     version: 0.8.74
   - apiVersion: v2
     appVersion: 0.8.73
-    created: "2026-12-14T09:34:01.964232799Z"
+    created: "2026-12-15T07:59:05.133340014Z"
     description: 'Environment for the fusion platform: postgres, Kafka (Strimzi),
       S3-compatible storage (silo), elastic, redis, mailpit. Publishes the platform-base
       ConfigMap/Secret contract consumed by the platform chart.'
@@ -389,7 +457,7 @@ entries:
     version: 0.8.73
   - apiVersion: v2
     appVersion: 0.8.73-rc2
-    created: "2026-12-14T09:34:01.963429187Z"
+    created: "2026-12-15T07:59:05.132699503Z"
     description: 'Environment for the fusion platform: postgres, Kafka (Strimzi),
       S3-compatible storage (silo), elastic, redis, mailpit. Publishes the platform-base
       ConfigMap/Secret contract consumed by the platform chart.'
@@ -407,4 +475,4 @@ entries:
     urls:
     - https://intabia-fusion.github.io/platform-charts/platform-base-0.8.73-rc2.tgz
     version: 0.8.73-rc2
-generated: "2026-12-14T09:34:01.927946584Z"
+generated: "2026-12-15T07:59:05.100796785Z"
